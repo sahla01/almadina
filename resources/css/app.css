@@ -1,0 +1,248 @@
+@import 'tailwindcss';
+@import 'sweetalert2/dist/sweetalert2.min.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+[v-cloak] {
+    display: none;
+}
+
+/*
+ * App shell — soft blush surface + readable base type (matches mobile design).
+ */
+html {
+    font-size: 16.5px;
+}
+
+body {
+    color: var(--color-brand-ink);
+    background-color: var(--color-brand-soft);
+}
+
+/*
+ * Dense admin workspaces (tables, filter toolbars, cards) under short / scaled
+ * viewports — e.g. 1920×1080 @ 150% ≈ 1280×720 CSS. Prefer horizontal scroll
+ * over layout blowouts; keep fixed-height shells from clipping oddly.
+ */
+#admin-app table {
+    min-width: 0;
+}
+
+#admin-app .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-height: 800px) {
+    #admin-app main {
+        scroll-padding-bottom: 1rem;
+    }
+}
+
+.leaflet-popup.brand-popup .leaflet-popup-content-wrapper {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    box-shadow:
+        0 10px 30px -8px rgba(92, 22, 48, 0.18),
+        0 4px 10px -4px rgba(92, 22, 48, 0.08);
+}
+
+.leaflet-popup.brand-popup .brand-popup-cta {
+    transition: background-color 0.15s ease;
+}
+
+.leaflet-popup.brand-popup .brand-popup-cta:hover {
+    background-color: var(--color-brand-darker);
+}
+
+.leaflet-popup.brand-popup .leaflet-popup-content {
+    margin: 0;
+    line-height: normal;
+}
+
+.leaflet-popup.brand-popup .leaflet-popup-tip-container {
+    filter: drop-shadow(0 4px 4px rgba(92, 22, 48, 0.06));
+}
+
+.leaflet-popup.brand-popup a.leaflet-popup-close-button {
+    top: 0.625rem;
+    right: 0.625rem;
+    color: #a1a1aa;
+}
+
+.leaflet-popup.brand-popup a.leaflet-popup-close-button:hover {
+    color: var(--color-brand-dark);
+}
+
+/*
+ * SweetAlert2 — align confirm buttons with brand maroon.
+ */
+.swal2-confirm.swal2-styled {
+    background-color: var(--color-brand-dark) !important;
+}
+
+.swal2-confirm.swal2-styled:hover {
+    background-color: var(--color-brand-darker) !important;
+}
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Maroon / burgundy brand (from sales app design) */
+    --color-brand-dark: #5c1630;
+    --color-brand-darker: #451124;
+    --color-brand-maroon: #7a2848;
+    --color-brand-sidebar: #1a0a10;
+    --color-brand-sidebar-hover: #2a1120;
+    --color-brand-gold: #c9a227;
+    --color-brand-gold-light: #f0d78c;
+    --color-brand-muted: #7a6a70;
+    --color-brand-soft: #f5f0f2;
+    --color-brand-rose: #eadfe4;
+    --color-brand-ink: #2a1520;
+    --color-brand-success: #22a06b;
+
+    /* Larger type scale for readability */
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.25rem;
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.375rem;
+    --text-base: 1.0625rem;
+    --text-base--line-height: 1.625rem;
+    --text-lg: 1.1875rem;
+    --text-lg--line-height: 1.75rem;
+    --text-xl: 1.375rem;
+    --text-xl--line-height: 1.875rem;
+    --text-2xl: 1.625rem;
+    --text-2xl--line-height: 2rem;
+    --text-3xl: 2rem;
+    --text-3xl--line-height: 2.375rem;
+
+    --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    --animate-fade-in: fade-in 0.5s ease-out both;
+    --animate-float: float 7s ease-in-out infinite;
+    --animate-float-slow: float 12s ease-in-out infinite;
+    --animate-pulse-soft: pulse-soft 4s ease-in-out infinite;
+    --animate-shimmer: shimmer 3.5s linear infinite;
+    --animate-draw-line: draw-line 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+    --animate-scale-in-x: scale-in-x 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+    --animate-sway: sway 10s ease-in-out infinite;
+    --animate-sheen: sheen-sweep 9s ease-in-out infinite;
+    --animate-pop-in: pop-in 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+    @keyframes fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(8px, -16px);
+        }
+    }
+
+    @keyframes pulse-soft {
+        0%, 100% {
+            opacity: 0.55;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+    }
+
+    @keyframes shimmer {
+        from {
+            background-position: 200% 0;
+        }
+
+        to {
+            background-position: -200% 0;
+        }
+    }
+
+    @keyframes draw-line {
+        from {
+            width: 0;
+        }
+
+        to {
+            width: 3rem;
+        }
+    }
+
+    @keyframes scale-in-x {
+        from {
+            transform: scaleX(0);
+        }
+
+        to {
+            transform: scaleX(1);
+        }
+    }
+
+    @keyframes sway {
+        0%, 100% {
+            transform: rotate(-3deg) translateY(0);
+        }
+
+        50% {
+            transform: rotate(3deg) translateY(-10px);
+        }
+    }
+
+    @keyframes sheen-sweep {
+        0%, 15% {
+            transform: translateX(-30%);
+            opacity: 0;
+        }
+
+        30% {
+            opacity: 1;
+        }
+
+        55%, 100% {
+            transform: translateX(130%);
+            opacity: 0;
+        }
+    }
+
+    @keyframes pop-in {
+        from {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+}
